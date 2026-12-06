@@ -4953,15 +4953,14 @@
 </script>
 <script>
   (function ocultarRolesERP() {
-    const palabrasClave = [
+    const rolesInternos = [
       'operador', 'coordinador', 'contabilidad', 'dirección', 'direccion',
-      'admin', 'simular', 'limpiar', 'vista cliente', 'recursos humanos'
+      'admin', 'vista cliente', 'recursos humanos', 'simular', 'limpiar'
     ];
     const limpiarBarra = () => {
-      document.querySelectorAll('button, a, [role="button"]').forEach(el => {
+      document.querySelectorAll('header button, nav button, .role-btn, [onclick*="Role"], [onclick*="Rol"]').forEach(el => {
         const texto = (el.textContent || '').replace(/\s+/g, ' ').trim().toLowerCase();
-        // Detecta "rh" como palabra completa (aunque tenga íconos) o cualquiera de las otras palabras
-        if (/\brh\b/.test(texto) || palabrasClave.some(p => texto.includes(p))) {
+        if (/\brh\b/.test(texto) || rolesInternos.some(r => texto.includes(r))) {
           el.style.setProperty('display', 'none', 'important');
         }
       });
