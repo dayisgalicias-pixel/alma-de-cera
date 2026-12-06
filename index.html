@@ -4950,5 +4950,11 @@
     if (typeof window.renderAll === "function") window.renderAll();
     if (typeof window.init === "function") window.init();
   });
-</script> </body>
+</script>
+<style>
+  header nav button:not(:first-child), .nav-roles, .role-btn, [onclick*="setRole"], [onclick*="switchRole"], [onclick*="cambiarRol"] {
+    display: none !important;
+  }
+</style>
+</body>
 </html>
