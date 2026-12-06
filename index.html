@@ -4951,10 +4951,20 @@
     if (typeof window.init === "function") window.init();
   });
 </script>
-<style>
-  header nav button:not(:first-child), .nav-roles, .role-btn, [onclick*="setRole"], [onclick*="switchRole"], [onclick*="cambiarRol"] {
-    display: none !important;
-  }
-</style>
+<script>
+  (function ocultarRolesERP() {
+    const palabrasClave = ['operador', 'coordinador', 'contabilidad', 'dirección', 'direccion', 'admin', 'simular', 'limpiar'];
+    const limpiarBarra = () => {
+      document.querySelectorAll('button, a, [role="button"]').forEach(el => {
+        const texto = (el.textContent || '').trim().toLowerCase();
+        if (texto === 'rh' || palabrasClave.some(p => texto.includes(p))) {
+          el.style.setProperty('display', 'none', 'important');
+        }
+      });
+    };
+    limpiarBarra();
+    new MutationObserver(limpiarBarra).observe(document.body, { childList: true, subtree: true });
+  })();
+</script>
 </body>
 </html>
