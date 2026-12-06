@@ -4931,23 +4931,18 @@
     Object.keys(remoteData).forEach((k) => {
       originalSetItem(k, remoteData[k]);
     });
-  isSyncingFromCloud = false;
+ isSyncingFromCloud = false;
     Object.keys(remoteData).forEach((k) => {
       try {
         const parsed = JSON.parse(remoteData[k]);
-        if (parsed && typeof parsed === 'object' && ('nextDiscountNum' in parsed || 'orders' in parsed || 'pedidos' in parsed)) {
-          if (typeof state === 'object') Object.assign(state, parsed);
+        if (parsed && typeof parsed === 'object' && Array.isArray(parsed.discountRequests)) {
+          if (window.state) Object.assign(window.state, parsed);
         }
       } catch (e) {}
     });
-    window.dispatchEvent(new Event('storage'));
-    if (typeof renderApp === 'function') renderApp();
-    else if (typeof renderAll === 'function') renderAll();
-    else if (typeof render === 'function') render();
+    if (typeof window.renderApp === 'function') window.renderApp();
   });
 </script>
 </body>
 </html>
-</script>
-</body>
 </html>
