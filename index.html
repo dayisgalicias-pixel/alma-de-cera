@@ -4948,7 +4948,14 @@
 
     // Refrescar vista si la app tiene función de renderizado global
    window.dispatchEvent(new Event('storage')); y if (typeof actualizarTodo === 'function') actualizarTodo();
-  });
+ Object.keys(remoteData).forEach((k) => {
+  try {
+    const parsed = JSON.parse(remoteData[k]);
+    if (window.state && typeof window.state === 'object' && k in window.state) window.state[k] = parsed;
+    if (Array.isArray(window.cupones) && k.toLowerCase().includes('cupon')) window.cupones = parsed;
+    if (Array.isArray(window.coupons) && k.toLowerCase().includes('coupon')) window.coupons = parsed;
+  } catch (e) {}
+ });
 </script>
 <script>
   (function ocultarRolesERP() {
