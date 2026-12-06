@@ -4947,8 +4947,7 @@
     isSyncingFromCloud = false;
 
     // Refrescar vista si la app tiene función de renderizado global
-    if (typeof window.renderAll === "function") window.renderAll();
-    if (typeof window.init === "function") window.init();
+   window.dispatchEvent(new Event('storage')); y if (typeof actualizarTodo === 'function') actualizarTodo();
   });
 </script>
 <script>
