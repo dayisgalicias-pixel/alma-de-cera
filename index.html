@@ -4855,6 +4855,11 @@
        ============================================================================ */
     window.addEventListener('DOMContentLoaded', () => {
       renderApp();
+      window.addEventListener('DOMContentLoaded', () => {
+  renderApp();
+  window.state = state;
+  window.renderApp = renderApp;
+});
     });
 
     window.addEventListener('resize', () => {
@@ -4945,16 +4950,15 @@
       originalSetItem(k, remoteData[k]);
     });
     isSyncingFromCloud = false;
-
-    // Refrescar vista si la app tiene función de renderizado global
-   window.dispatchEvent(new Event('storage')); y if (typeof actualizarTodo === 'function') actualizarTodo();
- Object.keys(remoteData).forEach((k) => {
-  try {
-    const parsed = JSON.parse(remoteData[k]);
-    if (window.state && typeof window.state === 'object' && k in window.state) window.state[k] = parsed;
-    if (Array.isArray(window.cupones) && k.toLowerCase().includes('cupon')) window.cupones = parsed;
-    if (Array.isArray(window.coupons) && k.toLowerCase().includes('coupon')) window.coupons = parsed;
-  } catch (e) {}
+    Object.keys(remoteData).forEach((k) => {
+      try {
+        const parsed = JSON.parse(remoteData[k]);
+        if (parsed && typeof parsed === 'object' && Array.isArray(parsed.discountRequests)) {
+          if (window.state) Object.assign(window.state, parsed);
+        }
+      } catch (e) {}
+    });
+    if (typeof window.renderApp === 'function') window.renderApp();
  });
 </script>
 <script>
