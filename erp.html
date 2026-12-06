@@ -4926,8 +4926,8 @@
       originalSetItem(k, remoteData[k]);
     });
     isSyncingFromCloud = false;
-
-    isSyncingFromCloud = false;
+window.dispatchEvent(new Event('storage'));
+if (typeof actualizarTodo === 'function') actualizarTodo();
   });
 </script>
 </body>
