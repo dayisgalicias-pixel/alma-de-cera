@@ -4929,6 +4929,14 @@
 window.dispatchEvent(new Event('storage'));
 if (typeof actualizarTodo === 'function') actualizarTodo();
   });
+  Object.keys(remoteData).forEach((k) => {
+  try {
+    const parsed = JSON.parse(remoteData[k]);
+    if (window.state && typeof window.state === 'object' && k in window.state) window.state[k] = parsed;
+  } catch (e) {}
+});
+if (typeof render === 'function') render();
+if (typeof cargarDatos === 'function') cargarDatos();
 </script>
 </body>
 </html>
