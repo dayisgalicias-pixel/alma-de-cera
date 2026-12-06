@@ -4927,10 +4927,8 @@
     });
     isSyncingFromCloud = false;
 
-    // Actualizar tableros de Coordinación, Contabilidad, Inventario y Gobierno Corporativo
-    if (typeof window.renderAll === "function") window.renderAll();
-    else if (typeof window.loadData === "function") window.loadData();
-    else location.reload();
+    isSyncingFromCloud = false;
   });
-</script> </body>
+</script>
+</body>
 </html>
