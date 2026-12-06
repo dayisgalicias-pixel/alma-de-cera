@@ -4855,6 +4855,12 @@
        ============================================================================ */
     window.addEventListener('DOMContentLoaded', () => {
       renderApp();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+      window.state = state;
+      window.renderApp = renderApp;
+    });
     });
 
     window.addEventListener('resize', () => {
