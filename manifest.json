@@ -1,0 +1,15 @@
+{
+  "name": "Alma de Cera · Velas Artesanales",
+  "short_name": "Alma de Cera",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f6f2",
+  "theme_color": "#5b8fb9",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3176/3176363.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
