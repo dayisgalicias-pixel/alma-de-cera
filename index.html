@@ -4991,8 +4991,12 @@
 </div>
 <div id="google_translate_element" style="display:none;"></div>
 <style>
-  .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon, #goog-gt-tt { display: none !important; }
-  body { top: 0px !important; }
+  .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon, #goog-gt-tt,
+  iframe.VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-ORHb-OEVmcd {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  body { top: 0px !important; position: static !important; }
 </style>
 <script>
   function googleTranslateElementInit() {
