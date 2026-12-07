@@ -4979,5 +4979,38 @@
     new MutationObserver(limpiarBarra).observe(document.body, { childList: true, subtree: true });
   })();
 </script>
+  <!-- Selector de Idioma Rápido (ES / EN / DE / ZH) -->
+<div id="alma-lang-bar" style="position:fixed;bottom:14px;left:14px;z-index:9999;background:#1e293b;color:#fff;padding:6px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.25);display:flex;align-items:center;gap:6px;font-family:sans-serif;font-size:12px;">
+  <span>🌐</span>
+  <select id="alma-lang-select" onchange="cambiarIdiomaAlma(this.value)" style="background:transparent;color:#fff;border:none;outline:none;font-weight:600;cursor:pointer;">
+    <option value="es" style="color:#000;">Español</option>
+    <option value="en" style="color:#000;">English</option>
+    <option value="de" style="color:#000;">Deutsch</option>
+    <option value="zh-CN" style="color:#000;">中文 (Chino)</option>
+  </select>
+</div>
+<div id="google_translate_element" style="display:none;"></div>
+<style>
+  .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon, #goog-gt-tt { display: none !important; }
+  body { top: 0px !important; }
+</style>
+<script>
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({ pageLanguage: 'es', includedLanguages: 'es,en,de,zh-CN', autoDisplay: false }, 'google_translate_element');
+  }
+  function cambiarIdiomaAlma(lang) {
+    if (lang === 'es') {
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+      location.reload();
+      return;
+    }
+    const combo = document.querySelector('.goog-te-combo');
+    if (combo) {
+      combo.value = lang;
+      combo.dispatchEvent(new Event('change'));
+    }
+  }
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
